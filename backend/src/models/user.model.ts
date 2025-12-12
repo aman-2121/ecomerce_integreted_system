@@ -9,6 +9,7 @@ interface UserAttributes {
   phone?: string;
   address?: string;
   role: 'customer' | 'admin';
+  googleId?: string;
   createdAt?: Date;
   updatedAt?: Date;
 }
@@ -23,6 +24,7 @@ class User extends Model<UserAttributes, UserCreationAttributes> implements User
   public phone?: string;
   public address?: string;
   public role!: 'customer' | 'admin';
+  public googleId?: string;
   public readonly createdAt!: Date;
   public readonly updatedAt!: Date;
 }

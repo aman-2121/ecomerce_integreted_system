@@ -8,6 +8,7 @@ interface OrderAttributes {
   status: 'pending' | 'confirmed' | 'shipped' | 'delivered' | 'cancelled';
   shippingAddress: string;
   paymentStatus: 'pending' | 'paid' | 'failed';
+  paymentTxRef?: string;
   createdAt?: Date;
   updatedAt?: Date;
 }
@@ -21,6 +22,7 @@ class Order extends Model<OrderAttributes, OrderCreationAttributes> implements O
   public status!: 'pending' | 'confirmed' | 'shipped' | 'delivered' | 'cancelled';
   public shippingAddress!: string;
   public paymentStatus!: 'pending' | 'paid' | 'failed';
+  public paymentTxRef?: string;
   public readonly createdAt!: Date;
   public readonly updatedAt!: Date;
 }
@@ -55,6 +57,10 @@ Order.init(
     paymentStatus: {
       type: DataTypes.ENUM('pending', 'paid', 'failed'),
       defaultValue: 'pending',
+    },
+    paymentTxRef: {
+      type: DataTypes.STRING,
+      allowNull: true,
     },
   },
   {

@@ -30,10 +30,13 @@ api.interceptors.response.use(
 export const authAPI = {
   login: (credentials: { email: string; password: string }) =>
     api.post('/auth/login', credentials),
-  
+
+  googleLogin: (data: { token: string }) =>
+    api.post('/auth/google', data),
+
   register: (userData: { name: string; email: string; password: string }) =>
     api.post('/auth/register', userData),
-  
+
   getProfile: () => api.get('/auth/profile'),
 };
 

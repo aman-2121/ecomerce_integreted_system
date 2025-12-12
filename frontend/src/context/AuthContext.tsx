@@ -11,6 +11,7 @@ interface User {
 interface AuthContextType {
   user: User | null;
   login: (email: string, password: string) => Promise<User>;
+  googleLogin: (token: string) => Promise<User>;
   register: (name: string, email: string, password: string) => Promise<void>;
   logout: () => void;
   loading: boolean;
@@ -74,6 +75,15 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     setUser(user);
   };
 
+  const googleLogin = async (token: string): Promise<User> => {
+    const response = await authAPI.googleLogin({ token });
+    const { user, token: newToken } = response.data;
+
+    localStorage.setItem('token', newToken);
+    setUser(user);
+    return user;
+  };
+
   const logout = () => {
     localStorage.removeItem('token');
     setUser(null);
@@ -82,6 +92,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const value = {
     user,
     login,
+    googleLogin,
     register,
     logout,
     loading
